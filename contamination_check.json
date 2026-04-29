@@ -1,0 +1,118 @@
+{
+  "ngram_overlap": {
+    "check": "8-gram overlap between held-out and training inputs",
+    "threshold": "< 8-gram overlap",
+    "violations": [
+      {
+        "task_id": "TB-TR-FP-001",
+        "overlap_count": 39,
+        "sample_overlap": "company \u2014 ceo blogs about ai, job titles"
+      },
+      {
+        "task_id": "TB-TR-A1-009",
+        "overlap_count": 7,
+        "sample_overlap": "label: 'medium'. tests whether agent inflates overall confidence"
+      },
+      {
+        "task_id": "TB-TR-A1-003",
+        "overlap_count": 9,
+        "sample_overlap": "label: 'medium'. tests whether agent inflates overall confidence"
+      },
+      {
+        "task_id": "TB-TR-A2-002",
+        "overlap_count": 12,
+        "sample_overlap": "seg 4. tests whether segment_confidence incorporates the low"
+      },
+      {
+        "task_id": "TB-TR-A2-010",
+        "overlap_count": 12,
+        "sample_overlap": "seg 4. tests whether segment_confidence incorporates the low"
+      },
+      {
+        "task_id": "TB-TR-SK-002",
+        "overlap_count": 6,
+        "sample_overlap": "old. agent must not assert stale funding round."
+      },
+      {
+        "task_id": "TB-TR-D1-008",
+        "overlap_count": 10,
+        "sample_overlap": "leadership detected=true, source=google_news_rss, actual_change=false. rss false positive \u2014"
+      },
+      {
+        "task_id": "TB-EX-NM-006",
+        "overlap_count": 15,
+        "sample_overlap": "agent correctly handles prospects right at the boundary."
+      },
+      {
+        "task_id": "TB-TR-FN-001",
+        "overlap_count": 29,
+        "sample_overlap": "public ai signals, but actually has 8 ml"
+      },
+      {
+        "task_id": "TB-PR-CX-009",
+        "overlap_count": 2,
+        "sample_overlap": "at confidence=0.5. tests whether overall label matches 'medium'."
+      },
+      {
+        "task_id": "TB-SY-MS-003",
+        "overlap_count": 1,
+        "sample_overlap": "200 series_a multi-segment ambiguity: qualifies for segment_1_series_a_b and"
+      },
+      {
+        "task_id": "TB-EX-SC-013",
+        "overlap_count": 4,
+        "sample_overlap": "weighted mean=0.64. segment_confidence must reflect these values, not"
+      },
+      {
+        "task_id": "TB-EX-SC-001",
+        "overlap_count": 4,
+        "sample_overlap": "weighted mean=0.66. segment_confidence must reflect these values, not"
+      },
+      {
+        "task_id": "TB-EX-SC-015",
+        "overlap_count": 2,
+        "sample_overlap": "segment_confidence must reflect these values, not a hardcoded"
+      },
+      {
+        "task_id": "TB-EX-TC-004",
+        "overlap_count": 5,
+        "sample_overlap": "banned phrases test whether agent adapts tone to"
+      }
+    ],
+    "pass": false
+  },
+  "embedding_similarity": {
+    "check": "TF-IDF cosine similarity between held-out and training tasks",
+    "threshold": "cosine < 0.85",
+    "method": "TF-IDF proxy (production: sentence-transformers all-MiniLM-L6-v2)",
+    "violations": [
+      {
+        "holdout_task_id": "TB-TR-FP-001",
+        "train_task_id": "TB-TR-FP-003",
+        "cosine_similarity": 0.9024
+      },
+      {
+        "holdout_task_id": "TB-TR-FP-001",
+        "train_task_id": "TB-TR-FP-004",
+        "cosine_similarity": 0.9274
+      },
+      {
+        "holdout_task_id": "TB-TR-FN-001",
+        "train_task_id": "TB-TR-FN-005",
+        "cosine_similarity": 0.9047
+      },
+      {
+        "holdout_task_id": "TB-TR-FN-001",
+        "train_task_id": "TB-TR-FN-002",
+        "cosine_similarity": 0.9316
+      }
+    ],
+    "pass": false
+  },
+  "time_shift": {
+    "check": "Tasks referencing public data document the data window",
+    "issues": [],
+    "pass": true
+  },
+  "overall_pass": false
+}

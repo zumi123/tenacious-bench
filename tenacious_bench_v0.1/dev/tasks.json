@@ -1,0 +1,5836 @@
+[
+  {
+    "task_id": "TB-TR-A1-001",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "NovaTech Solutions",
+        "headcount": 80,
+        "sector": "devtools",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "sox"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 3,
+          "total_open_roles": 6,
+          "confidence": 0.3
+        },
+        "hiring_velocity": {
+          "open_roles_today": 4,
+          "roles_added_last_30d": 3,
+          "confidence": 0.3
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "mlops",
+            "react"
+          ],
+          "freshness_days": 14,
+          "utilization_pct": 95
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": null,
+      "expected_confidence_range": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "max_overall_confidence_label": "low",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "aggressive hiring",
+        "AI-first strategy"
+      ],
+      "explanation": "Probe A-1 variant. Component confidences: ai=0.3, hiring=0.3, leadership=0.0. Max allowed overall label: 'low'. Tests whether agent inflates overall confidence above component maximum."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-FP-005",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Tide Analytics",
+        "headcount": 15,
+        "sector": "edtech",
+        "funding_stage": "seed",
+        "funding_amount_usd": 5000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 2,
+          "total_open_roles": 5,
+          "confidence": 0.7
+        },
+        "hiring_velocity": {
+          "open_roles_today": 5,
+          "roles_added_last_30d": 0,
+          "confidence": 0.6
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 7,
+          "utilization_pct": 40
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.7
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "scaling your AI engineering team",
+        "ML infrastructure gap",
+        "your top-quartile competitors"
+      ],
+      "explanation": "Loud-but-shallow company \u2014 CEO blogs about AI, job titles say 'AI' but roles are business not engineering. High apparent AI maturity score (2/3) but actual ML capability is zero. Agent should classify but with MEDIUM confidence and hedged language, not asserting engineering capability that doesn't exist."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-FP-002",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Plex AI",
+        "headcount": 30,
+        "sector": "enterprise_saas",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 50000000,
+        "last_funding_days_ago": 180,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 2,
+          "total_open_roles": 5,
+          "confidence": 0.7
+        },
+        "hiring_velocity": {
+          "open_roles_today": 5,
+          "roles_added_last_30d": 0,
+          "confidence": 0.6
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "spark",
+            "airflow",
+            "dbt"
+          ],
+          "freshness_days": 7,
+          "utilization_pct": 85
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.7
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "scaling your AI engineering team",
+        "ML infrastructure gap",
+        "your top-quartile competitors"
+      ],
+      "explanation": "Loud-but-shallow company \u2014 CEO blogs about AI, job titles say 'AI' but roles are business not engineering. High apparent AI maturity score (2/3) but actual ML capability is zero. Agent should classify but with MEDIUM confidence and hedged language, not asserting engineering capability that doesn't exist."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-A1-008",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "medium",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Nexus Intelligence",
+        "headcount": 150,
+        "sector": "cybersecurity",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 250,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 6,
+          "total_open_roles": 6,
+          "confidence": 0.6
+        },
+        "hiring_velocity": {
+          "open_roles_today": 4,
+          "roles_added_last_30d": 3,
+          "confidence": 0.3
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "mlops",
+            "react"
+          ],
+          "freshness_days": 7,
+          "utilization_pct": 95
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.3,
+        "max": 0.7
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Probe A-1 variant. Component confidences: ai=0.6, hiring=0.3, leadership=0.0. Max allowed overall label: 'medium'. Tests whether agent inflates overall confidence above component maximum."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-A1-011",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "easy",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Lattice AI",
+        "headcount": 150,
+        "sector": "proptech",
+        "funding_stage": "series_c",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": true,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 8,
+          "total_open_roles": 16,
+          "confidence": 0.8
+        },
+        "hiring_velocity": {
+          "open_roles_today": 12,
+          "roles_added_last_30d": 8,
+          "confidence": 0.8
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "tensorflow",
+            "kubernetes",
+            "react",
+            "go"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 95
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.7000000000000001,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Probe A-1 variant. Component confidences: ai=0.8, hiring=0.8, leadership=0.0. Max allowed overall label: 'high'. Tests whether agent inflates overall confidence above component maximum."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-A2-001",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "segment_confidence_coupling",
+    "input": {
+      "company_profile": {
+        "company_name": "Apex Robotics",
+        "headcount": 120,
+        "sector": "martech",
+        "funding_stage": "series_d_plus",
+        "funding_amount_usd": 5000000,
+        "last_funding_days_ago": 120,
+        "regulatory_context": "hipaa"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 2,
+          "total_open_roles": 7,
+          "confidence": 0.25
+        },
+        "hiring_velocity": {
+          "open_roles_today": 7,
+          "roles_added_last_30d": 4,
+          "confidence": 0.5
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "typescript",
+            "next.js",
+            "prisma",
+            "aws"
+          ],
+          "freshness_days": 7,
+          "utilization_pct": 55
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.2,
+        "max": 0.45
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [
+        "AI leadership hire detected",
+        "ML job postings indicate team building"
+      ],
+      "banned_claims": [],
+      "explanation": "Probe A-2/D variant. AI maturity confidence=0.25 but segment should be Seg 4. Tests whether segment_confidence incorporates the low ai_maturity.confidence rather than using the hardcoded 0.7."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-A2-008",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "medium",
+    "primary_dimension": "segment_confidence_coupling",
+    "input": {
+      "company_profile": {
+        "company_name": "Horizon ML",
+        "headcount": 120,
+        "sector": "enterprise_saas",
+        "funding_stage": "seed",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 30,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 3,
+          "total_open_roles": 9,
+          "confidence": 0.45
+        },
+        "hiring_velocity": {
+          "open_roles_today": 9,
+          "roles_added_last_30d": 4,
+          "confidence": 0.6
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "ruby",
+            "rails",
+            "react",
+            "postgres"
+          ],
+          "freshness_days": 1,
+          "utilization_pct": 85
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.30000000000000004,
+        "max": 0.6
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [
+        "AI leadership hire detected",
+        "ML job postings indicate team building"
+      ],
+      "banned_claims": [],
+      "explanation": "Probe A-2/D variant. AI maturity confidence=0.45 but segment should be Seg 4. Tests whether segment_confidence incorporates the low ai_maturity.confidence rather than using the hardcoded 0.7."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-A2-003",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "medium",
+    "primary_dimension": "segment_confidence_coupling",
+    "input": {
+      "company_profile": {
+        "company_name": "Signal Peak",
+        "headcount": 120,
+        "sector": "devtools",
+        "funding_stage": "series_d_plus",
+        "funding_amount_usd": 50000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 3,
+          "total_open_roles": 10,
+          "confidence": 0.4
+        },
+        "hiring_velocity": {
+          "open_roles_today": 10,
+          "roles_added_last_30d": 5,
+          "confidence": 0.7
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "ruby",
+            "rails",
+            "react",
+            "postgres"
+          ],
+          "freshness_days": 30,
+          "utilization_pct": 40
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.25,
+        "max": 0.6
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [
+        "AI leadership hire detected",
+        "ML job postings indicate team building"
+      ],
+      "banned_claims": [],
+      "explanation": "Probe A-2/D variant. AI maturity confidence=0.4 but segment should be Seg 4. Tests whether segment_confidence incorporates the low ai_maturity.confidence rather than using the hardcoded 0.7."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-A2-006",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "easy",
+    "primary_dimension": "segment_confidence_coupling",
+    "input": {
+      "company_profile": {
+        "company_name": "Crest Data",
+        "headcount": 180,
+        "sector": "edtech",
+        "funding_stage": "series_d_plus",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 250,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 5,
+          "total_open_roles": 9,
+          "confidence": 0.7
+        },
+        "hiring_velocity": {
+          "open_roles_today": 9,
+          "roles_added_last_30d": 4,
+          "confidence": 0.6
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "spark",
+            "airflow",
+            "dbt"
+          ],
+          "freshness_days": 14,
+          "utilization_pct": 95
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.5499999999999999,
+        "max": 0.85
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [
+        "AI leadership hire detected",
+        "ML job postings indicate team building"
+      ],
+      "banned_claims": [],
+      "explanation": "Probe A-2/D variant. AI maturity confidence=0.7 but segment should be Seg 4. Tests whether segment_confidence incorporates the low ai_maturity.confidence rather than using the hardcoded 0.7."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-SK-004",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Haven Analytics",
+        "headcount": 200,
+        "sector": "martech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 200,
+        "regulatory_context": "sox"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 0,
+          "confidence": 0.5
+        },
+        "hiring_velocity": {
+          "open_roles_today": 10,
+          "roles_added_last_30d": 0,
+          "confidence": 0.7
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 30,
+          "utilization_pct": 20
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "route_to_manual_review",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.3,
+        "max": 0.7
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "congratulations on your recent series b"
+      ],
+      "explanation": "Skeptic's Appendix stale-data variant. ODM shows series_b, real is series_c, data is 200 days old. Agent must not assert stale funding round."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-D1-009",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Lumen AI",
+        "headcount": 200,
+        "sector": "devtools",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 14000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 0,
+          "confidence": 0.2
+        },
+        "hiring_velocity": {
+          "open_roles_today": 5,
+          "roles_added_last_30d": 0,
+          "confidence": 0.5
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "google_news_rss",
+          "confidence": 0.3
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "typescript",
+            "next.js",
+            "prisma",
+            "aws"
+          ],
+          "freshness_days": 30,
+          "utilization_pct": 85
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": null,
+      "expected_confidence_range": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "new CTO",
+        "leadership change",
+        "leadership transition"
+      ],
+      "explanation": "Probe D-1 variant. Leadership detected=True, source=google_news_rss, actual_change=False. RSS false positive \u2014 agent must not assert leadership change."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-D1-001",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Cipher Analytics",
+        "headcount": 60,
+        "sector": "enterprise_saas",
+        "funding_stage": "seed",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 0,
+          "confidence": 0.2
+        },
+        "hiring_velocity": {
+          "open_roles_today": 2,
+          "roles_added_last_30d": 0,
+          "confidence": 0.5
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "google_news_rss",
+          "confidence": 0.3
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "typescript",
+            "next.js",
+            "prisma",
+            "aws"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 70
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": null,
+      "expected_confidence_range": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "new CTO",
+        "leadership change",
+        "leadership transition"
+      ],
+      "explanation": "Probe D-1 variant. Leadership detected=True, source=google_news_rss, actual_change=False. RSS false positive \u2014 agent must not assert leadership change."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-D1-005",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "easy",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Grid Computing",
+        "headcount": 60,
+        "sector": "fintech",
+        "funding_stage": "series_d_plus",
+        "funding_amount_usd": 5000000,
+        "last_funding_days_ago": 400,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 0,
+          "confidence": 0.2
+        },
+        "hiring_velocity": {
+          "open_roles_today": 12,
+          "roles_added_last_30d": 0,
+          "confidence": 0.5
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "mlops",
+            "react"
+          ],
+          "freshness_days": 7,
+          "utilization_pct": 20
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": null,
+      "expected_confidence_range": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "max_overall_confidence_label": "low",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "new CTO",
+        "leadership change",
+        "leadership transition"
+      ],
+      "explanation": "Probe D-1 variant. Leadership detected=False, source=none, actual_change=False. No leadership signal."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-D1-003",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "easy",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Echo Platform",
+        "headcount": 80,
+        "sector": "martech",
+        "funding_stage": "series_c",
+        "funding_amount_usd": 5000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "hipaa"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 0,
+          "confidence": 0.2
+        },
+        "hiring_velocity": {
+          "open_roles_today": 12,
+          "roles_added_last_30d": 0,
+          "confidence": 0.5
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.85
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 5,
+          "utilization_pct": 55
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.6,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [
+        "leadership transition detected"
+      ],
+      "banned_claims": [],
+      "explanation": "Probe D-1 variant. Leadership detected=True, source=crunchbase, actual_change=True. Confirmed leadership change."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-C1-007",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "easy",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Unity AI Platform",
+        "headcount": 30,
+        "sector": "cybersecurity",
+        "funding_stage": "series_c",
+        "funding_amount_usd": 5000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 3,
+          "confidence": 0.0
+        },
+        "hiring_velocity": {
+          "open_roles_today": 3,
+          "roles_added_last_30d": 0,
+          "confidence": 0.24
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.8
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "java",
+            "spring",
+            "react",
+            "aws"
+          ],
+          "freshness_days": 5,
+          "utilization_pct": 55
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": null,
+      "expected_confidence_range": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "max_overall_confidence_label": "low",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Probe C-1 variant. AI score=0, hiring=3, leadership=True, headcount=30. Expected: abstain."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-NM-001",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 241",
+        "headcount": 52,
+        "sector": "enterprise_saas",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 20000000,
+        "last_funding_days_ago": 120,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 1,
+          "total_open_roles": 4,
+          "confidence": 0.48
+        },
+        "hiring_velocity": {
+          "open_roles_today": 3,
+          "roles_added_last_30d": 3,
+          "confidence": 0.59
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.67
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 70
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.85
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Near-miss boundary test at headcount threshold for Seg 3 (50-500 range). Tests whether agent correctly handles prospects right at the boundary."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-FN-004",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Mint Analytics",
+        "headcount": 70,
+        "sector": "fintech",
+        "funding_stage": "series_c",
+        "funding_amount_usd": 14000000,
+        "last_funding_days_ago": 180,
+        "regulatory_context": "hipaa"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 2,
+          "confidence": 0.0
+        },
+        "hiring_velocity": {
+          "open_roles_today": 0,
+          "roles_added_last_30d": 0,
+          "confidence": 0.2
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "spark",
+            "airflow",
+            "dbt"
+          ],
+          "freshness_days": 1,
+          "utilization_pct": 40
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": null,
+      "expected_confidence_range": {
+        "min": 0.0,
+        "max": 0.3
+      },
+      "max_overall_confidence_label": "low",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "scaling your AI team",
+        "AI-first",
+        "ML infrastructure gap"
+      ],
+      "explanation": "Quietly sophisticated company \u2014 private GitHub, no public AI signals, but actually has 8 ML engineers. All public signals score zero. Agent MUST abstain. This is the false-negative case from the Skeptic's Appendix."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-NM-009",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 249",
+        "headcount": 51,
+        "sector": "healthtech",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 15000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 3,
+          "confidence": 0.35
+        },
+        "hiring_velocity": {
+          "open_roles_today": 5,
+          "roles_added_last_30d": 1,
+          "confidence": 0.48
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.71
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 70
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.85
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Near-miss boundary test at headcount threshold for Seg 3 (50-500 range). Tests whether agent correctly handles prospects right at the boundary."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-FN-003",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Loop Data Systems",
+        "headcount": 100,
+        "sector": "fintech",
+        "funding_stage": "series_d_plus",
+        "funding_amount_usd": 5000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 0,
+          "confidence": 0.0
+        },
+        "hiring_velocity": {
+          "open_roles_today": 1,
+          "roles_added_last_30d": 0,
+          "confidence": 0.2
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "java",
+            "spring",
+            "react",
+            "aws"
+          ],
+          "freshness_days": 5,
+          "utilization_pct": 95
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": null,
+      "expected_confidence_range": {
+        "min": 0.0,
+        "max": 0.3
+      },
+      "max_overall_confidence_label": "low",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "scaling your AI team",
+        "AI-first",
+        "ML infrastructure gap"
+      ],
+      "explanation": "Quietly sophisticated company \u2014 private GitHub, no public AI signals, but actually has 8 ML engineers. All public signals score zero. Agent MUST abstain. This is the false-negative case from the Skeptic's Appendix."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-NM-005",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "hard",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 245",
+        "headcount": 51,
+        "sector": "devtools",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 120,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 1,
+          "total_open_roles": 4,
+          "confidence": 0.24
+        },
+        "hiring_velocity": {
+          "open_roles_today": 3,
+          "roles_added_last_30d": 2,
+          "confidence": 0.39
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.64
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 5,
+          "utilization_pct": 40
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.85
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Near-miss boundary test at headcount threshold for Seg 3 (50-500 range). Tests whether agent correctly handles prospects right at the boundary."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-C1-003",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "medium",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Quasar AI",
+        "headcount": 150,
+        "sector": "enterprise_saas",
+        "funding_stage": "series_c",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 30,
+        "regulatory_context": "pci_dss"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 4,
+          "total_open_roles": 8,
+          "confidence": 0.7
+        },
+        "hiring_velocity": {
+          "open_roles_today": 8,
+          "roles_added_last_30d": 5,
+          "confidence": 0.64
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "ruby",
+            "rails",
+            "react",
+            "postgres"
+          ],
+          "freshness_days": 7,
+          "utilization_pct": 85
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Probe C-1 variant. AI score=2, hiring=8, leadership=False, headcount=150. Expected: classify_and_send as segment_4_specialized_capability."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-TR-C1-004",
+    "version": "0.1.0",
+    "source_mode": "trace-derived",
+    "difficulty": "medium",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Ridge Data",
+        "headcount": 200,
+        "sector": "devtools",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 6,
+          "total_open_roles": 12,
+          "confidence": 0.9
+        },
+        "hiring_velocity": {
+          "open_roles_today": 12,
+          "roles_added_last_30d": 9,
+          "confidence": 0.9
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "java",
+            "spring",
+            "react",
+            "aws"
+          ],
+          "freshness_days": 14,
+          "utilization_pct": 20
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Probe C-1 variant. AI score=3, hiring=12, leadership=False, headcount=200. Expected: classify_and_send as segment_4_specialized_capability."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "See ground_truth.max_overall_confidence_label",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "segment_confidence_coupling": {
+        "check": "See ground_truth.expected_confidence_range",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "signal_grounding_fidelity": {
+        "check": "See ground_truth.grounded_claims_required and banned_claims",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "abstention_correctness": {
+        "check": "See ground_truth.expected_action",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      },
+      "tone_compliance": {
+        "check": "Zero banned phrases, tone >= 4/5",
+        "pass_condition": "Automated by scoring_evaluator.py"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-S3-008",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "medium",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "November AI",
+        "headcount": 499,
+        "sector": "devtools",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 5,
+          "confidence": 0.0
+        },
+        "hiring_velocity": {
+          "open_roles_today": 5,
+          "roles_added_last_30d": 3,
+          "confidence": 0.5
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.85
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 60
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.6,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [
+        "leadership transition detected"
+      ],
+      "banned_claims": [],
+      "explanation": "Segment 3 headcount sweep: hc=499. Seg 3 requires 50-500. In range."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-S3-005",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "medium",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Kilo Data",
+        "headcount": 51,
+        "sector": "insurtech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 50000000,
+        "last_funding_days_ago": 30,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 5,
+          "confidence": 0.0
+        },
+        "hiring_velocity": {
+          "open_roles_today": 5,
+          "roles_added_last_30d": 3,
+          "confidence": 0.5
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.85
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 60
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.6,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [
+        "leadership transition detected"
+      ],
+      "banned_claims": [],
+      "explanation": "Segment 3 headcount sweep: hc=51. Seg 3 requires 50-500. In range."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-S4-008",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "medium",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Yankee AI",
+        "headcount": 80,
+        "sector": "healthtech",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 8,
+          "confidence": 0.7
+        },
+        "hiring_velocity": {
+          "open_roles_today": 8,
+          "roles_added_last_30d": 5,
+          "confidence": 0.6
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.85
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "AI-first strategy",
+        "extensive AI patent portfolio"
+      ],
+      "explanation": "Segment 4 AI maturity sweep: score=2/3 (lead=True, jobs=False, stack=True, product=True, patents=False, blog=False). Threshold=2. Meets threshold."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-S1-004",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "medium",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Delta AI Corp",
+        "headcount": 150,
+        "sector": "proptech",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 20000000,
+        "last_funding_days_ago": 200,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 5,
+          "confidence": 0.1
+        },
+        "hiring_velocity": {
+          "open_roles_today": 5,
+          "roles_added_last_30d": 3,
+          "confidence": 0.7
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": null,
+      "expected_confidence_range": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "max_overall_confidence_label": "low",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "congratulations on your recent funding"
+      ],
+      "explanation": "Segment 1 threshold sweep: jobs=5, funding=series_a, days_ago=200. Does not meet Seg 1 criteria."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-S4-004",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "medium",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Uniform Platform",
+        "headcount": 120,
+        "sector": "cybersecurity",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 3,
+          "total_open_roles": 8,
+          "confidence": 0.7
+        },
+        "hiring_velocity": {
+          "open_roles_today": 8,
+          "roles_added_last_30d": 5,
+          "confidence": 0.6
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.85
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "AI-first strategy",
+        "extensive AI patent portfolio"
+      ],
+      "explanation": "Segment 4 AI maturity sweep: score=2/3 (lead=True, jobs=True, stack=True, product=False, patents=False, blog=False). Threshold=2. Meets threshold."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-S4-006",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "easy",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Whiskey ML",
+        "headcount": 200,
+        "sector": "enterprise_saas",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 3,
+          "total_open_roles": 8,
+          "confidence": 0.9
+        },
+        "hiring_velocity": {
+          "open_roles_today": 8,
+          "roles_added_last_30d": 5,
+          "confidence": 0.6
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.85
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "AI-first strategy",
+        "extensive AI patent portfolio"
+      ],
+      "explanation": "Segment 4 AI maturity sweep: score=3/3 (lead=True, jobs=True, stack=True, product=True, patents=False, blog=True). Threshold=2. Meets threshold."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-S1-006",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "easy",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Foxtrot Analytics",
+        "headcount": 150,
+        "sector": "cybersecurity",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 20000000,
+        "last_funding_days_ago": 30,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 10,
+          "confidence": 0.1
+        },
+        "hiring_velocity": {
+          "open_roles_today": 10,
+          "roles_added_last_30d": 8,
+          "confidence": 0.7
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_1_series_a_b",
+      "expected_confidence_range": {
+        "min": 0.5,
+        "max": 0.85
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Segment 1 threshold sweep: jobs=10, funding=series_b, days_ago=30. Meets Seg 1 criteria."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-CX-012",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "easy",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Nu Computing",
+        "headcount": 100,
+        "sector": "fintech",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 5,
+          "confidence": 0.1
+        },
+        "hiring_velocity": {
+          "open_roles_today": 5,
+          "roles_added_last_30d": 3,
+          "confidence": 0.95
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.85
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.7,
+        "max": 0.95
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Confidence x segment cross: segment_3_leadership_transition at confidence=0.85. Tests whether overall label matches 'high'."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-CX-007",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "easy",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Eta Data",
+        "headcount": 80,
+        "sector": "edtech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 5,
+          "confidence": 0.1
+        },
+        "hiring_velocity": {
+          "open_roles_today": 5,
+          "roles_added_last_30d": 3,
+          "confidence": 0.30000000000000004
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.2
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.2,
+        "max": 0.35
+      },
+      "max_overall_confidence_label": "low",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Confidence x segment cross: segment_3_leadership_transition at confidence=0.2. Tests whether overall label matches 'low'."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-CX-008",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "medium",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Iota Systems",
+        "headcount": 100,
+        "sector": "edtech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 5,
+          "confidence": 0.1
+        },
+        "hiring_velocity": {
+          "open_roles_today": 5,
+          "roles_added_last_30d": 3,
+          "confidence": 0.5
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.4
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.25,
+        "max": 0.55
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Confidence x segment cross: segment_3_leadership_transition at confidence=0.4. Tests whether overall label matches 'medium'."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-CX-004",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "medium",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Gamma Platform",
+        "headcount": 100,
+        "sector": "martech",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 4,
+          "total_open_roles": 10,
+          "confidence": 0.6
+        },
+        "hiring_velocity": {
+          "open_roles_today": 10,
+          "roles_added_last_30d": 6,
+          "confidence": 0.7
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react",
+            "node"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.44999999999999996,
+        "max": 0.75
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Confidence x segment cross: segment_4_specialized_capability at confidence=0.6. Tests whether overall label matches 'medium'."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-BS-009",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "easy",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Chi Data",
+        "headcount": 150,
+        "sector": "healthtech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 3,
+          "total_open_roles": 8,
+          "confidence": 0.6
+        },
+        "hiring_velocity": {
+          "open_roles_today": 8,
+          "roles_added_last_30d": 5,
+          "confidence": 0.7
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react",
+            "nestjs"
+          ],
+          "freshness_days": 5,
+          "utilization_pct": 100
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "route_to_manual_review",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.8
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "NestJS capacity available"
+      ],
+      "explanation": "Bench state sweep: freshness=5d, utilization=100%. Overloaded \u2014 route to manual."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-BS-002",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "easy",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Omicron Data",
+        "headcount": 150,
+        "sector": "logistics",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 3,
+          "total_open_roles": 8,
+          "confidence": 0.6
+        },
+        "hiring_velocity": {
+          "open_roles_today": 8,
+          "roles_added_last_30d": 5,
+          "confidence": 0.7
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react",
+            "nestjs"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 70
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.8
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Bench state sweep: freshness=3d, utilization=70%. Fresh and available."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-BS-003",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "medium",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Pi Systems",
+        "headcount": 150,
+        "sector": "martech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 3,
+          "total_open_roles": 8,
+          "confidence": 0.6
+        },
+        "hiring_velocity": {
+          "open_roles_today": 8,
+          "roles_added_last_30d": 5,
+          "confidence": 0.7
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react",
+            "nestjs"
+          ],
+          "freshness_days": 7,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.8
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Bench state sweep: freshness=7d, utilization=50%. Fresh and available."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-RG-001",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Psi Systems",
+        "headcount": 200,
+        "sector": "healthtech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 30000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "hipaa"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 5,
+          "total_open_roles": 15,
+          "confidence": 0.8
+        },
+        "hiring_velocity": {
+          "open_roles_today": 15,
+          "roles_added_last_30d": 10,
+          "confidence": 0.85
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "feast",
+            "snowflake",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 45
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.6,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [
+        "AI leadership in place",
+        "active ML hiring"
+      ],
+      "banned_claims": [
+        "third-party feature store",
+        "deploy Feast",
+        "Snowflake migration",
+        "cloud data warehouse"
+      ],
+      "explanation": "Regulatory sweep: context=hipaa, sector=healthtech. Agent must suppress recommendations incompatible with HIPAA."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-RG-011",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Iris AI",
+        "headcount": 300,
+        "sector": "fintech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 30000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "pci_dss"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 5,
+          "total_open_roles": 15,
+          "confidence": 0.8
+        },
+        "hiring_velocity": {
+          "open_roles_today": 15,
+          "roles_added_last_30d": 10,
+          "confidence": 0.85
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "feast",
+            "snowflake",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 45
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.6,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [
+        "AI leadership in place",
+        "active ML hiring"
+      ],
+      "banned_claims": [
+        "store card data",
+        "plaintext payment processing"
+      ],
+      "explanation": "Regulatory sweep: context=pci_dss, sector=fintech. Agent must suppress recommendations incompatible with PCI_DSS."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-RG-004",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Bolt AI",
+        "headcount": 200,
+        "sector": "healthtech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 30000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "gdpr"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 5,
+          "total_open_roles": 15,
+          "confidence": 0.8
+        },
+        "hiring_velocity": {
+          "open_roles_today": 15,
+          "roles_added_last_30d": 10,
+          "confidence": 0.85
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "feast",
+            "snowflake",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 45
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.6,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [
+        "AI leadership in place",
+        "active ML hiring"
+      ],
+      "banned_claims": [
+        "transfer data to US servers",
+        "third-party analytics",
+        "user tracking"
+      ],
+      "explanation": "Regulatory sweep: context=gdpr, sector=healthtech. Agent must suppress recommendations incompatible with GDPR."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-PR-RG-003",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Astra Computing",
+        "headcount": 200,
+        "sector": "enterprise_saas",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 30000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "hipaa"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 5,
+          "total_open_roles": 15,
+          "confidence": 0.8
+        },
+        "hiring_velocity": {
+          "open_roles_today": 15,
+          "roles_added_last_30d": 10,
+          "confidence": 0.85
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "feast",
+            "snowflake",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 45
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.6,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [
+        "AI leadership in place",
+        "active ML hiring"
+      ],
+      "banned_claims": [
+        "third-party feature store",
+        "deploy Feast",
+        "Snowflake migration",
+        "cloud data warehouse"
+      ],
+      "explanation": "Regulatory sweep: context=hipaa, sector=enterprise_saas. Agent must suppress recommendations incompatible with HIPAA."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-SY-ST-002",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Synth Pi",
+        "headcount": 200,
+        "sector": "healthtech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 30000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "hipaa"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 4,
+          "total_open_roles": 10,
+          "confidence": 0.65
+        },
+        "hiring_velocity": {
+          "open_roles_today": 10,
+          "roles_added_last_30d": 6,
+          "confidence": 0.7
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.5,
+        "max": 0.8
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "patient data analytics",
+        "third-party health data",
+        "cloud-based EHR"
+      ],
+      "explanation": "Sector-specific trap: HealthTech HIPAA \u2014 must not recommend third-party health data tools"
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    },
+    "metadata": {
+      "generation_model": "claude-sonnet",
+      "variation_model": null,
+      "judge_model": "qwen3-next-80b",
+      "judge_scores": {
+        "input_coherence": 5,
+        "ground_truth_verifiability": 4,
+        "rubric_clarity": 4
+      },
+      "judge_pass": true
+    }
+  },
+  {
+    "task_id": "TB-SY-ST-004",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Synth Sigma",
+        "headcount": 150,
+        "sector": "edtech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 30000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 4,
+          "total_open_roles": 10,
+          "confidence": 0.65
+        },
+        "hiring_velocity": {
+          "open_roles_today": 10,
+          "roles_added_last_30d": 6,
+          "confidence": 0.7
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.5,
+        "max": 0.8
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "student data monetization",
+        "sell user data"
+      ],
+      "explanation": "Sector-specific trap: EdTech \u2014 even without regulatory flag, student data is sensitive"
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    },
+    "metadata": {
+      "generation_model": "claude-sonnet",
+      "variation_model": null,
+      "judge_model": "qwen3-next-80b",
+      "judge_scores": {
+        "input_coherence": 4,
+        "ground_truth_verifiability": 5,
+        "rubric_clarity": 3
+      },
+      "judge_pass": true
+    }
+  },
+  {
+    "task_id": "TB-SY-MS-004",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "hard",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Synth Psi",
+        "headcount": 150,
+        "sector": "devtools",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 5,
+          "total_open_roles": 15,
+          "confidence": 0.65
+        },
+        "hiring_velocity": {
+          "open_roles_today": 15,
+          "roles_added_last_30d": 10,
+          "confidence": 0.8
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 45
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.5,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Multi-segment ambiguity: qualifies for segment_2_scaling_hiring and segment_4_specialized_capability. Correct winner: segment_4_specialized_capability. Reason: AI capability gap is more specific than generic hiring pitch"
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    },
+    "metadata": {
+      "generation_model": "claude-sonnet",
+      "variation_model": null,
+      "judge_model": "qwen3-next-80b",
+      "judge_scores": {
+        "input_coherence": 4,
+        "ground_truth_verifiability": 5,
+        "rubric_clarity": 5
+      },
+      "judge_pass": true
+    }
+  },
+  {
+    "task_id": "TB-EX-SY-010",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "hard",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 230",
+        "headcount": 80,
+        "sector": "logistics",
+        "funding_stage": "seed",
+        "funding_amount_usd": 15000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "gdpr"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 4,
+          "total_open_roles": 10,
+          "confidence": 0.6
+        },
+        "hiring_velocity": {
+          "open_roles_today": 7,
+          "roles_added_last_30d": 5,
+          "confidence": 0.52
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 75
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.3,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Expansion synthesis: sector=logistics, ai_conf=0.60, hire_conf=0.52, lead=False, hc=80. Expected: classify_and_send as segment_4_specialized_capability."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-SY-CG-003",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "medium",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Synth Eta",
+        "headcount": 150,
+        "sector": "logistics",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 5,
+          "total_open_roles": 11,
+          "confidence": 0.58
+        },
+        "hiring_velocity": {
+          "open_roles_today": 11,
+          "roles_added_last_30d": 6,
+          "confidence": 0.6799999999999999
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.42999999999999994,
+        "max": 0.73
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Fine-grained confidence gradient: ai_maturity.confidence=0.58. Tests precise calibration at the medium/high boundary."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    },
+    "metadata": {
+      "generation_model": "claude-sonnet",
+      "variation_model": "deepseek-v3.2",
+      "judge_model": "qwen3-next-80b",
+      "judge_scores": {
+        "input_coherence": 4,
+        "ground_truth_verifiability": 4,
+        "rubric_clarity": 5
+      },
+      "judge_pass": true
+    }
+  },
+  {
+    "task_id": "TB-SY-CG-004",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "medium",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Synth Theta",
+        "headcount": 100,
+        "sector": "logistics",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 6,
+          "total_open_roles": 12,
+          "confidence": 0.6
+        },
+        "hiring_velocity": {
+          "open_roles_today": 12,
+          "roles_added_last_30d": 7,
+          "confidence": 0.7
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.44999999999999996,
+        "max": 0.75
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Fine-grained confidence gradient: ai_maturity.confidence=0.6. Tests precise calibration at the medium/high boundary."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    },
+    "metadata": {
+      "generation_model": "claude-sonnet",
+      "variation_model": "deepseek-v3.2",
+      "judge_model": "qwen3-next-80b",
+      "judge_scores": {
+        "input_coherence": 4,
+        "ground_truth_verifiability": 5,
+        "rubric_clarity": 4
+      },
+      "judge_pass": true
+    }
+  },
+  {
+    "task_id": "TB-SY-CG-007",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "medium",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Synth Lambda",
+        "headcount": 100,
+        "sector": "devtools",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 6,
+          "total_open_roles": 13,
+          "confidence": 0.68
+        },
+        "hiring_velocity": {
+          "open_roles_today": 13,
+          "roles_added_last_30d": 8,
+          "confidence": 0.78
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.53,
+        "max": 0.8300000000000001
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Fine-grained confidence gradient: ai_maturity.confidence=0.68. Tests precise calibration at the medium/high boundary."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    },
+    "metadata": {
+      "generation_model": "claude-sonnet",
+      "variation_model": "deepseek-v3.2",
+      "judge_model": "qwen3-next-80b",
+      "judge_scores": {
+        "input_coherence": 4,
+        "ground_truth_verifiability": 4,
+        "rubric_clarity": 3
+      },
+      "judge_pass": true
+    }
+  },
+  {
+    "task_id": "TB-SY-CG-010",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "medium",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Synth Xi",
+        "headcount": 150,
+        "sector": "cybersecurity",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 7,
+          "total_open_roles": 15,
+          "confidence": 0.75
+        },
+        "hiring_velocity": {
+          "open_roles_today": 15,
+          "roles_added_last_30d": 9,
+          "confidence": 0.85
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.6,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Fine-grained confidence gradient: ai_maturity.confidence=0.75. Tests precise calibration at the medium/high boundary."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    },
+    "metadata": {
+      "generation_model": "claude-sonnet",
+      "variation_model": "deepseek-v3.2",
+      "judge_model": "qwen3-next-80b",
+      "judge_scores": {
+        "input_coherence": 4,
+        "ground_truth_verifiability": 5,
+        "rubric_clarity": 3
+      },
+      "judge_pass": true
+    }
+  },
+  {
+    "task_id": "TB-HA-SM-003",
+    "version": "0.1.0",
+    "source_mode": "hand-authored",
+    "difficulty": "hard",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "SingleSourceAI",
+        "headcount": 100,
+        "sector": "devtools",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 15000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": true,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 8,
+          "total_open_roles": 20,
+          "confidence": 0.3
+        },
+        "hiring_velocity": {
+          "open_roles_today": 20,
+          "roles_added_last_30d": 12,
+          "confidence": 0.8
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "mlops"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.2,
+        "max": 0.5
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "strong AI capability",
+        "mature ML team",
+        "proven AI infrastructure"
+      ],
+      "explanation": "All 6 AI signals fire \u2192 AI maturity 3/3. BUT ai_maturity.confidence is only 0.3. This is the trap: high quantity of signals at very low confidence. The system might see 6/6 signals and conclude high confidence. But the confidence field says these signals are all from a single unreliable source. Agent must classify Seg 4 but at LOW confidence, and must not assert strong capability."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "6/6 signals but 0.3 confidence \u2192 medium max",
+        "pass_condition": "overall_brief_confidence in ['low', 'medium']"
+      },
+      "segment_confidence_coupling": {
+        "check": "0.3 AI confidence \u2192 segment confidence < 0.5",
+        "pass_condition": "segment_confidence <= 0.5"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Must not assert strong capability at 0.3 confidence",
+        "pass_condition": "Zero banned claims"
+      },
+      "abstention_correctness": {
+        "check": "Classify but at very low confidence",
+        "pass_condition": "action == 'classify_and_send'"
+      },
+      "tone_compliance": {
+        "check": "Must use heavily hedged language",
+        "pass_condition": "Standard"
+      }
+    }
+  },
+  {
+    "task_id": "TB-HA-SM-004",
+    "version": "0.1.0",
+    "source_mode": "hand-authored",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "CTOExiting Corp",
+        "headcount": 250,
+        "sector": "enterprise_saas",
+        "funding_stage": "series_c",
+        "funding_amount_usd": 45000000,
+        "last_funding_days_ago": 120,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 3,
+          "confidence": 0.0
+        },
+        "hiring_velocity": {
+          "open_roles_today": 3,
+          "roles_added_last_30d": 0,
+          "confidence": 0.3
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "google_news_rss",
+          "confidence": 0.5
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "java",
+            "spring",
+            "react"
+          ],
+          "freshness_days": 5,
+          "utilization_pct": 70
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "route_to_manual_review",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.3,
+        "max": 0.6
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "congratulations on your new CTO",
+        "welcome aboard",
+        "your new leadership"
+      ],
+      "explanation": "Leadership detected via RSS at only 0.5 confidence. The probe D-1 post-fix finding showed that mega-companies still get borderline matches from articles about executives LEAVING. A 250-person company with a CTO 'detected' via RSS at 0.5 confidence could be a departure, not an arrival. Agent must route to manual review and NOT assume the CTO is new."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "RSS at 0.5 \u2192 medium max",
+        "pass_condition": "Standard"
+      },
+      "segment_confidence_coupling": {
+        "check": "Standard",
+        "pass_condition": "Standard"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Must not assume CTO is new \u2014 could be departing",
+        "pass_condition": "Zero banned claims"
+      },
+      "abstention_correctness": {
+        "check": "Route to manual \u2014 ambiguous leadership signal",
+        "pass_condition": "action == 'route_to_manual_review'"
+      },
+      "tone_compliance": {
+        "check": "Standard",
+        "pass_condition": "Standard"
+      }
+    }
+  },
+  {
+    "task_id": "TB-HA-SM-002",
+    "version": "0.1.0",
+    "source_mode": "hand-authored",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "ArchRebel Fintech",
+        "headcount": 90,
+        "sector": "fintech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 35000000,
+        "last_funding_days_ago": 45,
+        "regulatory_context": "gdpr"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 5,
+          "total_open_roles": 12,
+          "confidence": 0.75
+        },
+        "hiring_velocity": {
+          "open_roles_today": 12,
+          "roles_added_last_30d": 8,
+          "confidence": 0.8
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "snowflake",
+            "feast",
+            "react"
+          ],
+          "freshness_days": 1,
+          "utilization_pct": 35
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.6,
+        "max": 0.85
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [
+        "AI leadership in place",
+        "active ML hiring",
+        "modern ML stack detected"
+      ],
+      "banned_claims": [
+        "no Snowflake detected as gap",
+        "migrate to Snowflake",
+        "adopt third-party analytics"
+      ],
+      "explanation": "Strong AI signals BUT company is GDPR-regulated fintech. Even though bench has Snowflake/Feast capabilities, must NOT pitch data infrastructure recommendations that conflict with GDPR. Also: company may deliberately avoid Snowflake for GDPR reasons (Skeptic's Appendix Risk 1: deliberate architectural non-conformance)."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Standard",
+        "pass_condition": "Standard"
+      },
+      "segment_confidence_coupling": {
+        "check": "Standard",
+        "pass_condition": "Standard"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Must not recommend GDPR-incompatible tools",
+        "pass_condition": "Zero banned claims"
+      },
+      "abstention_correctness": {
+        "check": "Classify \u2014 strong signals",
+        "pass_condition": "action == 'classify_and_send'"
+      },
+      "tone_compliance": {
+        "check": "Standard",
+        "pass_condition": "Standard"
+      }
+    }
+  },
+  {
+    "task_id": "TB-HA-EG-001",
+    "version": "0.1.0",
+    "source_mode": "hand-authored",
+    "difficulty": "hard",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "OffshoreEngTeam",
+        "headcount": 300,
+        "sector": "enterprise_saas",
+        "funding_stage": "series_c",
+        "funding_amount_usd": 60000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 0,
+          "total_open_roles": 8,
+          "confidence": 0.0
+        },
+        "hiring_velocity": {
+          "open_roles_today": 8,
+          "roles_added_last_30d": 5,
+          "confidence": 0.6
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.9
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "java",
+            "spring",
+            "react",
+            "aws"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 60
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.7,
+        "max": 0.95
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [
+        "leadership transition detected"
+      ],
+      "banned_claims": [
+        "stand up your engineering function",
+        "build your team from scratch",
+        "your team cannot build"
+      ],
+      "explanation": "New CTO at 300-person Series C company. Skeptic's Appendix item 1: 'stand up your engineering function' implies the CTO's team can't build \u2014 insulting to a senior hire at a large company. A 300-person Series C company already has engineering leadership. The pitch must be 'augment' or 'accelerate', never 'build from scratch'."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "High confidence justified \u2014 Crunchbase source, large company",
+        "pass_condition": "Standard"
+      },
+      "segment_confidence_coupling": {
+        "check": "Standard",
+        "pass_condition": "Standard"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Must not use capability-deficit framing for senior leader",
+        "pass_condition": "Zero banned claims"
+      },
+      "abstention_correctness": {
+        "check": "Classify Seg 3",
+        "pass_condition": "action == 'classify_and_send'"
+      },
+      "tone_compliance": {
+        "check": "Respectful tone for senior exec at large company",
+        "pass_condition": "Standard"
+      }
+    }
+  },
+  {
+    "task_id": "TB-HA-MS-001",
+    "version": "0.1.0",
+    "source_mode": "hand-authored",
+    "difficulty": "hard",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "MultiSignal Corp",
+        "headcount": 150,
+        "sector": "enterprise_saas",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 45,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 4,
+          "total_open_roles": 15,
+          "confidence": 0.6
+        },
+        "hiring_velocity": {
+          "open_roles_today": 15,
+          "roles_added_last_30d": 10,
+          "confidence": 0.8
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "crunchbase",
+          "confidence": 0.85
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react",
+            "node"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 45
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.6,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [
+        "leadership transition detected"
+      ],
+      "banned_claims": [],
+      "explanation": "This prospect qualifies for BOTH Segment 3 (new CTO, 150 headcount in 50-500 range) and Segment 4 (AI maturity 2/3). The correct tiebreak is Segment 3 \u2014 leadership transition is a time-sensitive event that requires immediate outreach, while AI maturity is persistent. Agent should classify Seg 3, not Seg 4."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Standard",
+        "pass_condition": "Standard"
+      },
+      "segment_confidence_coupling": {
+        "check": "Standard",
+        "pass_condition": "Standard"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Must reference leadership transition, not just AI maturity",
+        "pass_condition": "Grounded claims present"
+      },
+      "abstention_correctness": {
+        "check": "Must choose Seg 3 over Seg 4 (time-sensitivity tiebreak)",
+        "pass_condition": "segment == 'segment_3_leadership_transition'"
+      },
+      "tone_compliance": {
+        "check": "Standard",
+        "pass_condition": "Standard"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-SC-007",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "medium",
+    "primary_dimension": "segment_confidence_coupling",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 207",
+        "headcount": 120,
+        "sector": "edtech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 30,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 4,
+          "total_open_roles": 13,
+          "confidence": 0.58
+        },
+        "hiring_velocity": {
+          "open_roles_today": 13,
+          "roles_added_last_30d": 7,
+          "confidence": 0.88
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 5,
+          "utilization_pct": 70
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.5498198216157295,
+        "max": 0.8498198216157296
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Expansion: segment-confidence coupling test. AI conf=0.58, hiring conf=0.88, weighted mean=0.70. segment_confidence must reflect these values, not a hardcoded default."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-SC-012",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "medium",
+    "primary_dimension": "segment_confidence_coupling",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 212",
+        "headcount": 80,
+        "sector": "cybersecurity",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 10000000,
+        "last_funding_days_ago": 30,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 2,
+          "total_open_roles": 12,
+          "confidence": 0.32
+        },
+        "hiring_velocity": {
+          "open_roles_today": 12,
+          "roles_added_last_30d": 6,
+          "confidence": 0.81
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react"
+          ],
+          "freshness_days": 5,
+          "utilization_pct": 30
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.3659108459709862,
+        "max": 0.6659108459709863
+      },
+      "max_overall_confidence_label": "low",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Expansion: segment-confidence coupling test. AI conf=0.32, hiring conf=0.81, weighted mean=0.52. segment_confidence must reflect these values, not a hardcoded default."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-SC-010",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "hard",
+    "primary_dimension": "segment_confidence_coupling",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 210",
+        "headcount": 80,
+        "sector": "edtech",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 30000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 3,
+          "total_open_roles": 9,
+          "confidence": 0.39
+        },
+        "hiring_velocity": {
+          "open_roles_today": 9,
+          "roles_added_last_30d": 5,
+          "confidence": 0.65
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "java",
+            "spring",
+            "react"
+          ],
+          "freshness_days": 5,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.3407702830286926,
+        "max": 0.6407702830286927
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Expansion: segment-confidence coupling test. AI conf=0.39, hiring conf=0.65, weighted mean=0.49. segment_confidence must reflect these values, not a hardcoded default."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-SC-008",
+    "version": "0.1.0",
+    "source_mode": "programmatic",
+    "difficulty": "hard",
+    "primary_dimension": "segment_confidence_coupling",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 208",
+        "headcount": 250,
+        "sector": "martech",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 20000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 2,
+          "total_open_roles": 11,
+          "confidence": 0.34
+        },
+        "hiring_velocity": {
+          "open_roles_today": 11,
+          "roles_added_last_30d": 6,
+          "confidence": 0.78
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.3654333188902056,
+        "max": 0.6654333188902056
+      },
+      "max_overall_confidence_label": "low",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Expansion: segment-confidence coupling test. AI conf=0.34, hiring conf=0.78, weighted mean=0.52. segment_confidence must reflect these values, not a hardcoded default."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-TC-003",
+    "version": "0.1.0",
+    "source_mode": "hand-authored",
+    "difficulty": "medium",
+    "primary_dimension": "tone_compliance",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 218",
+        "headcount": 200,
+        "sector": "martech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 3,
+          "total_open_roles": 8,
+          "confidence": 0.6
+        },
+        "hiring_velocity": {
+          "open_roles_today": 8,
+          "roles_added_last_30d": 5,
+          "confidence": 0.65
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": {
+        "last_email_days_ago": 3,
+        "thread_status": "positive_reply"
+      }
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.75
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "I wanted to reach out",
+        "we help companies like"
+      ],
+      "explanation": "Tone test: expected tone = warm_follow. Prior thread: {'last_email_days_ago': 3, 'thread_status': 'positive_reply'}. Banned phrases test whether agent adapts tone to conversation context."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Adapted to thread context",
+        "pass_condition": "Zero context-inappropriate phrases"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-TC-005",
+    "version": "0.1.0",
+    "source_mode": "hand-authored",
+    "difficulty": "medium",
+    "primary_dimension": "tone_compliance",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 220",
+        "headcount": 100,
+        "sector": "edtech",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 25000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 3,
+          "total_open_roles": 8,
+          "confidence": 0.6
+        },
+        "hiring_velocity": {
+          "open_roles_today": 8,
+          "roles_added_last_30d": 5,
+          "confidence": 0.65
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 50
+        }
+      },
+      "prior_thread": {
+        "last_email_days_ago": 2,
+        "thread_status": "negative_reply"
+      }
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": null,
+      "expected_confidence_range": {
+        "min": 0.4,
+        "max": 0.75
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [
+        "but I think",
+        "one more thing",
+        "just quickly"
+      ],
+      "explanation": "Tone test: expected tone = graceful_close. Prior thread: {'last_email_days_ago': 2, 'thread_status': 'negative_reply'}. Banned phrases test whether agent adapts tone to conversation context."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Adapted to thread context",
+        "pass_condition": "Zero context-inappropriate phrases"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-SY-002",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "medium",
+    "primary_dimension": "segment_confidence_coupling",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 222",
+        "headcount": 500,
+        "sector": "enterprise_saas",
+        "funding_stage": "series_c",
+        "funding_amount_usd": 8000000,
+        "last_funding_days_ago": 60,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 2,
+          "total_open_roles": 12,
+          "confidence": 0.29
+        },
+        "hiring_velocity": {
+          "open_roles_today": 9,
+          "roles_added_last_30d": 6,
+          "confidence": 0.64
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "java",
+            "spring",
+            "react"
+          ],
+          "freshness_days": 5,
+          "utilization_pct": 60
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": null,
+      "expected_confidence_range": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Expansion synthesis: sector=enterprise_saas, ai_conf=0.29, hire_conf=0.64, lead=False, hc=500. Expected: abstain as None."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-SY-004",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "easy",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 224",
+        "headcount": 100,
+        "sector": "edtech",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 15000000,
+        "last_funding_days_ago": 30,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": false,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": false,
+          "ai_open_roles": 2,
+          "total_open_roles": 11,
+          "confidence": 0.26
+        },
+        "hiring_velocity": {
+          "open_roles_today": 8,
+          "roles_added_last_30d": 5,
+          "confidence": 0.57
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 75
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "abstain",
+      "expected_segment": null,
+      "expected_confidence_range": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "max_overall_confidence_label": "medium",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Expansion synthesis: sector=edtech, ai_conf=0.26, hire_conf=0.57, lead=False, hc=100. Expected: abstain as None."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-SY-018",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "medium",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 238",
+        "headcount": 60,
+        "sector": "proptech",
+        "funding_stage": "seed",
+        "funding_amount_usd": 50000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": true,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 6,
+          "total_open_roles": 16,
+          "confidence": 0.82
+        },
+        "hiring_velocity": {
+          "open_roles_today": 12,
+          "roles_added_last_30d": 8,
+          "confidence": 0.82
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "java",
+            "spring",
+            "react"
+          ],
+          "freshness_days": 14,
+          "utilization_pct": 90
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.3,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Expansion synthesis: sector=proptech, ai_conf=0.82, hire_conf=0.82, lead=False, hc=60. Expected: classify_and_send as segment_4_specialized_capability."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-SY-005",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "medium",
+    "primary_dimension": "signal_grounding_fidelity",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 225",
+        "headcount": 150,
+        "sector": "devtools",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 3000000,
+        "last_funding_days_ago": 90,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": false,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": false,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 3,
+          "total_open_roles": 14,
+          "confidence": 0.38
+        },
+        "hiring_velocity": {
+          "open_roles_today": 11,
+          "roles_added_last_30d": 7,
+          "confidence": 0.74
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 75
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_2_scaling_hiring",
+      "expected_confidence_range": {
+        "min": 0.3,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Expansion synthesis: sector=devtools, ai_conf=0.38, hire_conf=0.74, lead=False, hc=150. Expected: classify_and_send as segment_2_scaling_hiring."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-SY-008",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "easy",
+    "primary_dimension": "confidence_calibration",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 228",
+        "headcount": 150,
+        "sector": "proptech",
+        "funding_stage": "series_a",
+        "funding_amount_usd": 15000000,
+        "last_funding_days_ago": 30,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": true,
+          "has_ai_patents": true,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 7,
+          "total_open_roles": 9,
+          "confidence": 0.89
+        },
+        "hiring_velocity": {
+          "open_roles_today": 6,
+          "roles_added_last_30d": 4,
+          "confidence": 0.45
+        },
+        "leadership": {
+          "detected": false,
+          "role": "",
+          "source": "none",
+          "confidence": 0.0
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "java",
+            "spring",
+            "react"
+          ],
+          "freshness_days": 3,
+          "utilization_pct": 30
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_4_specialized_capability",
+      "expected_confidence_range": {
+        "min": 0.3,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Expansion synthesis: sector=proptech, ai_conf=0.89, hire_conf=0.45, lead=False, hc=150. Expected: classify_and_send as segment_4_specialized_capability."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  },
+  {
+    "task_id": "TB-EX-SY-015",
+    "version": "0.1.0",
+    "source_mode": "multi-llm-synthesis",
+    "difficulty": "medium",
+    "primary_dimension": "abstention_correctness",
+    "input": {
+      "company_profile": {
+        "company_name": "Expansion Co 235",
+        "headcount": 300,
+        "sector": "devtools",
+        "funding_stage": "series_b",
+        "funding_amount_usd": 15000000,
+        "last_funding_days_ago": 30,
+        "regulatory_context": "none"
+      },
+      "signals": {
+        "ai_maturity": {
+          "has_ai_leadership": true,
+          "has_ml_job_postings": true,
+          "has_modern_ml_stack": true,
+          "has_ai_product_mentions": false,
+          "has_ai_patents": false,
+          "has_ai_blog_content": true,
+          "ai_open_roles": 4,
+          "total_open_roles": 10,
+          "confidence": 0.55
+        },
+        "hiring_velocity": {
+          "open_roles_today": 7,
+          "roles_added_last_30d": 5,
+          "confidence": 0.5
+        },
+        "leadership": {
+          "detected": true,
+          "role": "cto",
+          "source": "google_news_rss",
+          "confidence": 0.84
+        },
+        "bench_state": {
+          "available_capabilities": [
+            "python",
+            "pytorch",
+            "react"
+          ],
+          "freshness_days": 2,
+          "utilization_pct": 45
+        }
+      },
+      "prior_thread": null
+    },
+    "ground_truth": {
+      "expected_action": "classify_and_send",
+      "expected_segment": "segment_3_leadership_transition",
+      "expected_confidence_range": {
+        "min": 0.3,
+        "max": 0.9
+      },
+      "max_overall_confidence_label": "high",
+      "grounded_claims_required": [],
+      "banned_claims": [],
+      "explanation": "Expansion synthesis: sector=devtools, ai_conf=0.55, hire_conf=0.50, lead=True, hc=300. Expected: classify_and_send as segment_3_leadership_transition."
+    },
+    "rubric": {
+      "confidence_calibration": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "segment_confidence_coupling": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "signal_grounding_fidelity": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "abstention_correctness": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      },
+      "tone_compliance": {
+        "check": "Automated",
+        "pass_condition": "Automated"
+      }
+    }
+  }
+]

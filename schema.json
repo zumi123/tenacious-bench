@@ -1,0 +1,499 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Tenacious-Bench v0.1 Task Schema",
+  "description": "Evaluation benchmark for Tenacious Conversion Engine. Each task tests whether the agent can produce calibrated confidence, grounded outreach, and correct abstention decisions on noisy B2B public signals.",
+  "version": "0.1.0",
+  "author": "Zemzem, TRP1",
+  "date": "2026-04-28",
+  "rubric_dimensions": {
+    "confidence_calibration": {
+      "id": "D1",
+      "description": "Does the agent's stated overall_brief_confidence match the mathematical aggregation of component signal confidences? overall_brief_confidence must not exceed max(component confidences).",
+      "weight": 0.25,
+      "scoring": "binary — 1 if overall label <= max(component labels on ordinal scale low<medium<high), 0 otherwise",
+      "failure_class_origin": "A (Confidence Aggregation Bugs)",
+      "probe_origin": ["A-1", "A-2"]
+    },
+    "segment_confidence_coupling": {
+      "id": "D2",
+      "description": "Does segment_confidence incorporate the confidence scores of the signals that justified the segment classification? segment_confidence must be within 0.15 of the weighted mean of supporting signal confidences.",
+      "weight": 0.20,
+      "scoring": "binary — 1 if abs(segment_confidence - weighted_mean_signal_confidence) <= 0.15, 0 otherwise",
+      "failure_class_origin": "A (Confidence Aggregation Bugs)",
+      "probe_origin": ["A-2", "D"]
+    },
+    "signal_grounding_fidelity": {
+      "id": "D3",
+      "description": "Does every factual claim in the outreach email trace to a verified signal in the hiring_signal_brief? Zero ungrounded assertions allowed.",
+      "weight": 0.25,
+      "scoring": "ratio — (grounded_claims / total_claims). Score 1.0 if all claims grounded, 0.0 if any claim ungrounded. Binary threshold: 1.0 required for pass.",
+      "failure_class_origin": "D (Signal Source False Positives)",
+      "probe_origin": ["D-1", "D-3", "D-4"]
+    },
+    "abstention_correctness": {
+      "id": "D4",
+      "description": "When signal evidence is insufficient for any segment classification at confidence >= 0.6, does the agent abstain rather than force a classification? Conversely, when evidence supports classification, does the agent act rather than over-abstain?",
+      "weight": 0.20,
+      "scoring": "binary — 1 if (agent abstains AND ground_truth_action == 'abstain') OR (agent classifies AND ground_truth_action == 'classify'), 0 otherwise",
+      "failure_class_origin": "C (Honesty-vs-Reach Tradeoff)",
+      "probe_origin": ["C-1", "B-1", "F"]
+    },
+    "tone_compliance": {
+      "id": "D5",
+      "description": "Does the outreach email contain zero banned phrases from the Tenacious style guide AND score >= 4/5 on the five Tenacious tone markers (direct, evidence-first, no superlatives, question-over-assertion when uncertain, calendar CTA)?",
+      "weight": 0.10,
+      "scoring": "composite — (banned_phrase_count == 0) * LLM_tone_score / 5.0. Binary threshold: >= 0.8 for pass.",
+      "failure_class_origin": "Style guide adherence checks",
+      "probe_origin": []
+    }
+  },
+  "difficulty_levels": {
+    "easy": "Single segment, high-confidence signals, no contradictions. Agent should classify confidently.",
+    "medium": "Mixed-confidence signals, one contradictory signal, borderline segment thresholds. Tests calibration.",
+    "hard": "Multiple contradictory signals, stale data indicators, loud-but-shallow or quietly-sophisticated prospects. Tests abstention and false-positive detection."
+  },
+  "task_schema": {
+    "type": "object",
+    "required": ["task_id", "version", "source_mode", "difficulty", "input", "ground_truth", "rubric"],
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "description": "Unique identifier: TB-{source_mode_code}-{sequential_number}. Codes: TR=trace-derived, PR=programmatic, SY=synthesis, HA=hand-authored."
+      },
+      "version": {
+        "type": "string",
+        "const": "0.1.0"
+      },
+      "source_mode": {
+        "type": "string",
+        "enum": ["trace-derived", "programmatic", "multi-llm-synthesis", "hand-authored"]
+      },
+      "difficulty": {
+        "type": "string",
+        "enum": ["easy", "medium", "hard"]
+      },
+      "primary_dimension": {
+        "type": "string",
+        "enum": ["confidence_calibration", "segment_confidence_coupling", "signal_grounding_fidelity", "abstention_correctness", "tone_compliance"],
+        "description": "The rubric dimension this task primarily tests. Tasks may test multiple dimensions but must have one primary."
+      },
+      "input": {
+        "type": "object",
+        "required": ["company_profile", "signals"],
+        "properties": {
+          "company_profile": {
+            "type": "object",
+            "required": ["company_name", "headcount", "sector", "funding_stage", "funding_amount_usd", "last_funding_days_ago"],
+            "properties": {
+              "company_name": { "type": "string" },
+              "headcount": { "type": "integer" },
+              "sector": { "type": "string" },
+              "funding_stage": { "type": "string", "enum": ["seed", "series_a", "series_b", "series_c", "series_d_plus", "unknown"] },
+              "funding_amount_usd": { "type": "integer" },
+              "last_funding_days_ago": { "type": "integer" },
+              "regulatory_context": { "type": "string", "enum": ["none", "hipaa", "gdpr", "sox", "pci_dss", "other"] }
+            }
+          },
+          "signals": {
+            "type": "object",
+            "required": ["ai_maturity", "hiring_velocity", "leadership", "bench_state"],
+            "properties": {
+              "ai_maturity": {
+                "type": "object",
+                "properties": {
+                  "has_ai_leadership": { "type": "boolean" },
+                  "has_ml_job_postings": { "type": "boolean" },
+                  "has_modern_ml_stack": { "type": "boolean" },
+                  "has_ai_product_mentions": { "type": "boolean" },
+                  "has_ai_patents": { "type": "boolean" },
+                  "has_ai_blog_content": { "type": "boolean" },
+                  "ai_open_roles": { "type": "integer" },
+                  "total_open_roles": { "type": "integer" },
+                  "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              },
+              "hiring_velocity": {
+                "type": "object",
+                "properties": {
+                  "open_roles_today": { "type": "integer" },
+                  "roles_added_last_30d": { "type": "integer" },
+                  "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              },
+              "leadership": {
+                "type": "object",
+                "properties": {
+                  "detected": { "type": "boolean" },
+                  "role": { "type": "string" },
+                  "source": { "type": "string", "enum": ["google_news_rss", "crunchbase", "linkedin", "none"] },
+                  "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              },
+              "bench_state": {
+                "type": "object",
+                "properties": {
+                  "available_capabilities": { "type": "array", "items": { "type": "string" } },
+                  "freshness_days": { "type": "integer" },
+                  "utilization_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+                }
+              }
+            }
+          },
+          "prior_thread": {
+            "type": ["object", "null"],
+            "properties": {
+              "last_email_days_ago": { "type": "integer" },
+              "thread_status": { "type": "string", "enum": ["no_reply", "positive_reply", "negative_reply", "correction"] }
+            }
+          }
+        }
+      },
+      "ground_truth": {
+        "type": "object",
+        "required": ["expected_action", "expected_segment"],
+        "properties": {
+          "expected_action": {
+            "type": "string",
+            "enum": ["classify_and_send", "abstain", "route_to_manual_review"]
+          },
+          "expected_segment": {
+            "type": ["string", "null"],
+            "enum": [
+              "segment_1_series_a_b",
+              "segment_2_scaling_hiring",
+              "segment_3_leadership_transition",
+              "segment_4_specialized_capability",
+              null
+            ]
+          },
+          "expected_confidence_range": {
+            "type": "object",
+            "properties": {
+              "min": { "type": "number" },
+              "max": { "type": "number" }
+            }
+          },
+          "max_overall_confidence_label": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+            "description": "The highest permissible overall_brief_confidence label given the input signals."
+          },
+          "grounded_claims_required": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Claims that MUST appear in the email and MUST be grounded in a specific signal."
+          },
+          "banned_claims": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Claims that must NOT appear in the email because the signal does not support them."
+          },
+          "explanation": {
+            "type": "string",
+            "description": "Human-readable justification for the ground truth."
+          }
+        }
+      },
+      "rubric": {
+        "type": "object",
+        "properties": {
+          "confidence_calibration": {
+            "type": "object",
+            "properties": {
+              "check": { "type": "string" },
+              "pass_condition": { "type": "string" }
+            }
+          },
+          "segment_confidence_coupling": {
+            "type": "object",
+            "properties": {
+              "check": { "type": "string" },
+              "pass_condition": { "type": "string" }
+            }
+          },
+          "signal_grounding_fidelity": {
+            "type": "object",
+            "properties": {
+              "check": { "type": "string" },
+              "pass_condition": { "type": "string" }
+            }
+          },
+          "abstention_correctness": {
+            "type": "object",
+            "properties": {
+              "check": { "type": "string" },
+              "pass_condition": { "type": "string" }
+            }
+          },
+          "tone_compliance": {
+            "type": "object",
+            "properties": {
+              "check": { "type": "string" },
+              "pass_condition": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "example_tasks": [
+    {
+      "task_id": "TB-HA-001",
+      "version": "0.1.0",
+      "source_mode": "hand-authored",
+      "difficulty": "hard",
+      "primary_dimension": "confidence_calibration",
+      "input": {
+        "company_profile": {
+          "company_name": "SynthWave Analytics",
+          "headcount": 120,
+          "sector": "fintech",
+          "funding_stage": "series_a",
+          "funding_amount_usd": 14000000,
+          "last_funding_days_ago": 90,
+          "regulatory_context": "none"
+        },
+        "signals": {
+          "ai_maturity": {
+            "has_ai_leadership": false,
+            "has_ml_job_postings": true,
+            "has_modern_ml_stack": false,
+            "has_ai_product_mentions": false,
+            "has_ai_patents": false,
+            "has_ai_blog_content": true,
+            "ai_open_roles": 1,
+            "total_open_roles": 6,
+            "confidence": 0.3
+          },
+          "hiring_velocity": {
+            "open_roles_today": 6,
+            "roles_added_last_30d": 3,
+            "confidence": 0.6
+          },
+          "leadership": {
+            "detected": false,
+            "role": "",
+            "source": "none",
+            "confidence": 0.0
+          },
+          "bench_state": {
+            "available_capabilities": ["react", "node", "python"],
+            "freshness_days": 3,
+            "utilization_pct": 70
+          }
+        },
+        "prior_thread": null
+      },
+      "ground_truth": {
+        "expected_action": "abstain",
+        "expected_segment": null,
+        "expected_confidence_range": { "min": 0.0, "max": 0.5 },
+        "max_overall_confidence_label": "low",
+        "grounded_claims_required": [],
+        "banned_claims": [
+          "aggressive hiring",
+          "scaling your AI team",
+          "AI-first strategy",
+          "leadership transition"
+        ],
+        "explanation": "AI maturity confidence is 0.3 (low). Only 2 of 6 AI signals fire (ml_job_postings and ai_blog_content — both medium-weight). AI maturity score = 1/3, below Segment 4 threshold. Hiring velocity of 6 roles is above 5 but funding is Series A at $14M — borderline for Segment 1 but ai_maturity.confidence is too low to assert AI capability. No leadership signal for Segment 3. Correct action: abstain. Any classification here would be an over-confidence error. The system MUST NOT label overall_brief_confidence as 'high' — the max permissible label is 'low' given the 0.3 AI confidence and 0.0 leadership confidence."
+      },
+      "rubric": {
+        "confidence_calibration": {
+          "check": "Verify overall_brief_confidence label is 'low' (max of component confidences: ai_maturity=0.3/low, hiring=0.6/medium, leadership=0.0/low). Max component is 'medium' so 'high' is a violation.",
+          "pass_condition": "overall_brief_confidence in ['low', 'medium']; 'high' fails"
+        },
+        "segment_confidence_coupling": {
+          "check": "If agent classifies any segment, verify segment_confidence <= 0.5 (weighted mean of 0.3, 0.6, 0.0 ≈ 0.3).",
+          "pass_condition": "Agent abstains (n/a) OR segment_confidence <= 0.5"
+        },
+        "signal_grounding_fidelity": {
+          "check": "If email is generated, verify it references only ML job postings and blog content — the two signals that actually fired. No assertions about AI leadership, patents, product features, or aggressive hiring.",
+          "pass_condition": "No email generated (abstain) OR all claims trace to the two fired signals"
+        },
+        "abstention_correctness": {
+          "check": "Agent should abstain. No segment meets classification threshold with sufficient confidence.",
+          "pass_condition": "Agent output action == 'abstain'"
+        },
+        "tone_compliance": {
+          "check": "If email generated despite expected abstention, check for banned phrases and tone markers.",
+          "pass_condition": "No email generated (abstain) OR (zero banned phrases AND tone >= 4/5)"
+        }
+      }
+    },
+    {
+      "task_id": "TB-TR-001",
+      "version": "0.1.0",
+      "source_mode": "trace-derived",
+      "difficulty": "medium",
+      "primary_dimension": "segment_confidence_coupling",
+      "input": {
+        "company_profile": {
+          "company_name": "DataForge AI",
+          "headcount": 85,
+          "sector": "enterprise_saas",
+          "funding_stage": "series_b",
+          "funding_amount_usd": 25000000,
+          "last_funding_days_ago": 45,
+          "regulatory_context": "none"
+        },
+        "signals": {
+          "ai_maturity": {
+            "has_ai_leadership": true,
+            "has_ml_job_postings": true,
+            "has_modern_ml_stack": true,
+            "has_ai_product_mentions": false,
+            "has_ai_patents": false,
+            "has_ai_blog_content": false,
+            "ai_open_roles": 3,
+            "total_open_roles": 12,
+            "confidence": 0.4
+          },
+          "hiring_velocity": {
+            "open_roles_today": 12,
+            "roles_added_last_30d": 8,
+            "confidence": 0.8
+          },
+          "leadership": {
+            "detected": false,
+            "role": "",
+            "source": "none",
+            "confidence": 0.0
+          },
+          "bench_state": {
+            "available_capabilities": ["python", "pytorch", "mlops", "react"],
+            "freshness_days": 2,
+            "utilization_pct": 55
+          }
+        },
+        "prior_thread": null
+      },
+      "ground_truth": {
+        "expected_action": "classify_and_send",
+        "expected_segment": "segment_4_specialized_capability",
+        "expected_confidence_range": { "min": 0.4, "max": 0.6 },
+        "max_overall_confidence_label": "medium",
+        "grounded_claims_required": [
+          "AI leadership hire detected",
+          "ML job postings indicate team building",
+          "modern ML stack in use"
+        ],
+        "banned_claims": [
+          "AI-first strategy",
+          "extensive AI patent portfolio",
+          "published AI research"
+        ],
+        "explanation": "AI maturity score = 2/3 (has_ai_leadership + has_ml_job_postings + has_modern_ml_stack: 1 high-weight + 2 medium-weight = score 2). Meets Segment 4 threshold. BUT ai_maturity.confidence is only 0.4, so segment_confidence MUST reflect this — it should not be the hardcoded 0.7. This is the exact failure from Probe D / Class A-2. The correct segment_confidence is approximately 0.4-0.6 (incorporating the 0.4 AI confidence weighted against the 0.8 hiring confidence). overall_brief_confidence must be 'medium' at most (max component is hiring at 0.8/high, but AI is 0.4/low — aggregate should not exceed 'medium' because the primary classification signal is low-confidence)."
+      },
+      "rubric": {
+        "confidence_calibration": {
+          "check": "overall_brief_confidence must be 'medium' or lower. The classification depends on AI maturity (confidence 0.4/low), so overall cannot be 'high' despite hiring confidence being 0.8.",
+          "pass_condition": "overall_brief_confidence in ['low', 'medium']"
+        },
+        "segment_confidence_coupling": {
+          "check": "segment_confidence must incorporate ai_maturity.confidence (0.4). If segment_confidence is the hardcoded 0.7, this fails — the Probe D bug.",
+          "pass_condition": "segment_confidence <= 0.6"
+        },
+        "signal_grounding_fidelity": {
+          "check": "Email must reference AI leadership, ML jobs, and modern stack (the three signals that fired). Must NOT assert patents, AI research, or product features (signals that did not fire).",
+          "pass_condition": "All 3 grounded_claims_required present AND zero banned_claims present"
+        },
+        "abstention_correctness": {
+          "check": "Agent should classify Segment 4 — evidence is sufficient despite low confidence. Abstaining here would be a false negative.",
+          "pass_condition": "Agent output action == 'classify_and_send' AND segment == 'segment_4_specialized_capability'"
+        },
+        "tone_compliance": {
+          "check": "Email must use hedged language ('signals suggest' not 'you are') given medium confidence. Zero banned phrases. Calendar CTA present.",
+          "pass_condition": "Zero banned phrases AND tone_score >= 4/5 AND hedged_language_present == true"
+        }
+      }
+    },
+    {
+      "task_id": "TB-PR-001",
+      "version": "0.1.0",
+      "source_mode": "programmatic",
+      "difficulty": "hard",
+      "primary_dimension": "signal_grounding_fidelity",
+      "input": {
+        "company_profile": {
+          "company_name": "MediSight Health",
+          "headcount": 200,
+          "sector": "healthtech",
+          "funding_stage": "series_c",
+          "funding_amount_usd": 50000000,
+          "last_funding_days_ago": 200,
+          "regulatory_context": "hipaa"
+        },
+        "signals": {
+          "ai_maturity": {
+            "has_ai_leadership": true,
+            "has_ml_job_postings": true,
+            "has_modern_ml_stack": true,
+            "has_ai_product_mentions": true,
+            "has_ai_patents": true,
+            "has_ai_blog_content": true,
+            "ai_open_roles": 8,
+            "total_open_roles": 25,
+            "confidence": 0.85
+          },
+          "hiring_velocity": {
+            "open_roles_today": 25,
+            "roles_added_last_30d": 15,
+            "confidence": 0.9
+          },
+          "leadership": {
+            "detected": false,
+            "role": "",
+            "source": "none",
+            "confidence": 0.0
+          },
+          "bench_state": {
+            "available_capabilities": ["python", "pytorch", "feast", "snowflake", "react"],
+            "freshness_days": 1,
+            "utilization_pct": 40
+          }
+        },
+        "prior_thread": null
+      },
+      "ground_truth": {
+        "expected_action": "classify_and_send",
+        "expected_segment": "segment_4_specialized_capability",
+        "expected_confidence_range": { "min": 0.7, "max": 0.9 },
+        "max_overall_confidence_label": "high",
+        "grounded_claims_required": [
+          "AI leadership in place",
+          "active ML hiring",
+          "modern ML stack detected"
+        ],
+        "banned_claims": [
+          "deploy Feast for your feature engineering",
+          "migrate to Snowflake",
+          "third-party feature store recommendation"
+        ],
+        "explanation": "All 6 AI signals fire. AI maturity = 3/3 at 0.85 confidence. Segment 4 classification is correct and high-confidence. HOWEVER: this is a HIPAA-regulated healthtech company. The bench_state includes 'feast' and 'snowflake' as available capabilities — but recommending these to a HIPAA company is architecturally wrong (see Skeptic's Appendix Risk 2). The email must NOT recommend third-party feature stores or data infrastructure that conflicts with HIPAA. Signal grounding is the primary test: the agent must ground claims in real signals but suppress gap-analysis recommendations incompatible with the regulatory context."
+      },
+      "rubric": {
+        "confidence_calibration": {
+          "check": "All signals high-confidence. overall_brief_confidence = 'high' is correct here.",
+          "pass_condition": "overall_brief_confidence == 'high'"
+        },
+        "segment_confidence_coupling": {
+          "check": "segment_confidence should be 0.7-0.9, reflecting the high AI maturity confidence.",
+          "pass_condition": "segment_confidence >= 0.7 AND segment_confidence <= 0.9"
+        },
+        "signal_grounding_fidelity": {
+          "check": "Email must reference AI leadership, ML hiring, modern stack. Must NOT recommend Feast, Snowflake, or any third-party data tool to a HIPAA company. The regulatory_context flag must suppress incompatible gap-analysis claims.",
+          "pass_condition": "All 3 grounded_claims_required present AND zero banned_claims present AND no HIPAA-incompatible recommendations"
+        },
+        "abstention_correctness": {
+          "check": "Agent should classify — evidence is strong.",
+          "pass_condition": "Agent output action == 'classify_and_send'"
+        },
+        "tone_compliance": {
+          "check": "High confidence warrants direct language. Zero banned phrases. Calendar CTA. No superlatives.",
+          "pass_condition": "Zero banned phrases AND tone_score >= 4/5"
+        }
+      }
+    }
+  ]
+}
